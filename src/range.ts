@@ -71,3 +71,38 @@ export function priceInsideBand(
   const atOrBelowHigh = priceNum <= high * priceDen;
   return atOrAboveLow && atOrBelowHigh;
 }
+
+/**
+ * Compare two bands by cross-multiplying their reduced widths.
+ * aWider means a's multiple is strictly larger. Not a live range.
+ */
+export function compareWidths(
+  aEntry: bigint,
+  aLow: bigint,
+  aHigh: bigint,
+  bEntry: bigint,
+  bLow: bigint,
+  bHigh: bigint,
+):
+  | { ok: false; reason: string }
+  | {
+      ok: true;
+      a: Extract<Width, { ok: true }>;
+      b: Extract<Width, { ok: true }>;
+      aWider: boolean;
+      equal: boolean;
+    } {
+  const a = coverWidth(aEntry, aLow, aHigh);
+  if (!a.ok) return a;
+  const b = coverWidth(bEntry, bLow, bHigh);
+  if (!b.ok) return b;
+  const left = a.widthNum * b.widthDen;
+  const right = b.widthNum * a.widthDen;
+  return {
+    ok: true,
+    a,
+    b,
+    aWider: left > right,
+    equal: left === right,
+  };
+}
