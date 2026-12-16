@@ -28,7 +28,7 @@ export function reduceFraction(num: bigint, den: bigint): { num: bigint; den: bi
 }
 
 /**
- * Smallest reduced fraction that covers both the low and high sides of entry.
+ * Smallest reduced fraction that covers both the low and the high sides of entry.
  * high * low >= entry * entry  → high side is at least as wide → use high/entry.
  * otherwise use entry/low.
  */
@@ -105,4 +105,21 @@ export function compareWidths(
     aWider: left > right,
     equal: left === right,
   };
+}
+
+/**
+ * (high - low) / entry, reduced.
+ * This is how far the two edges are from each other in price units.
+ * It is not the cover multiple. coverWidth(100, 50, 200) is 2/1.
+ * additiveSpan of the same triple is 3/2.
+ */
+export function additiveSpan(
+  entry: bigint,
+  low: bigint,
+  high: bigint,
+): { ok: false; reason: string } | { ok: true; num: bigint; den: bigint } {
+  const gate = coverWidth(entry, low, high);
+  if (!gate.ok) return gate;
+  const reduced = reduceFraction(high - low, entry);
+  return { ok: true, num: reduced.num, den: reduced.den };
 }
