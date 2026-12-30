@@ -5,7 +5,7 @@
 
 The width that covers a low and a high around an entry. Not an Alcor range and not a forecast. The price span of the same band is a different fraction.
 
-The August 2026 README described a live feed, an oracle, or a device vibration. This tree does not do those things.
+This repository is a **lab and educational example**: a small, unit-tested set of pure math rules about price bands. It is not a live product, and it does not connect to a live feed, an oracle, or a device.
 
 ## What is true (executed)
 
